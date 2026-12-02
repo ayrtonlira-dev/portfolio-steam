@@ -1,34 +1,33 @@
-import { profile } from "../content";
-import {
-  CodeGlyphIcon,
-  DownloadIcon,
-  ExternalArrowIcon,
-  PinIcon,
-} from "./Icons";
+import LanguageSwitch from "./LanguageSwitch";
+import { useLanguage } from "../LanguageContext";
+import { DownloadIcon, GalleryIcon, PinIcon } from "./Icons";
 
-function HeaderActions() {
+function HeaderActions({ onOpenFeaturedProject }) {
+  const { t, profile } = useLanguage();
   return (
     <div className="header-actions">
+      <button
+        className="button button--primary"
+        type="button"
+        onClick={onOpenFeaturedProject}
+        aria-label={t("Ver case do myratedgames")}
+        aria-haspopup="dialog"
+      >
+        <GalleryIcon />{t("Ver case")}
+      </button>
       <a
         className="button button--quiet"
         href={profile.resume}
         download={profile.resumeFileName}
+        aria-label={t("Baixar currículo em PDF")}
       >
-        <DownloadIcon />
-        Baixar currículo
-      </a>
-      <a
-        className="contact-link"
-        href={`mailto:${profile.email}?subject=Contato%20pelo%20portf%C3%B3lio`}
-      >
-        Contato
-        <ExternalArrowIcon />
-      </a>
+        <DownloadIcon />{t("Currículo")}</a>
     </div>
   );
 }
 
-export default function ProfileHeader() {
+export default function ProfileHeader({ onOpenFeaturedProject }) {
+  const { t, profile } = useLanguage();
   return (
     <header className="identity-bar" id="perfil">
       <div className="avatar-wrap">
@@ -37,7 +36,7 @@ export default function ProfileHeader() {
         <div className="avatar">
           <img
             src={profile.photo}
-            alt={`Foto de ${profile.name}`}
+            alt={t("Foto de {name}", { name: profile.name })}
             width="612"
             height="622"
             decoding="async"
@@ -51,6 +50,7 @@ export default function ProfileHeader() {
           <h1>{profile.name}</h1>
           <span className="handle">{profile.handle}</span>
         </div>
+        <h2 className="role">{profile.role}</h2>
         <p className="identity-meta">
           <span className="icon-label">
             <PinIcon />
@@ -59,7 +59,7 @@ export default function ProfileHeader() {
           <span className="dot-separator" aria-hidden="true">
             ·
           </span>
-          <span>Estudante de ADS</span>
+          <span>{t("Estudante de ADS")}</span>
         </p>
         <p className="availability-inline">
           <span className="live-dot" aria-hidden="true" />
@@ -68,17 +68,8 @@ export default function ProfileHeader() {
       </div>
 
       <div className="summary">
-        <div className="summary-intro">
-          <div className="summary-kicker">
-            <span className="dev-glyph" aria-hidden="true">
-              <CodeGlyphIcon />
-            </span>
-            <span>Perfil profissional</span>
-          </div>
-          <h2 className="role">{profile.role}</h2>
-          <p className="focus">{profile.focus}</p>
-        </div>
-        <HeaderActions />
+        <HeaderActions onOpenFeaturedProject={onOpenFeaturedProject} />
+        <LanguageSwitch />
       </div>
 
       <p className="bio">{profile.bio}</p>

@@ -1,5 +1,5 @@
+import { useLanguage } from "./LanguageContext";
 import { useEffect, useState } from "react";
-import { art, projects } from "./content";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useMotionPreference } from "./hooks/useMotionPreference";
 import About from "./components/About";
@@ -15,22 +15,26 @@ import Showcase from "./components/Showcase";
 import Sidebar from "./components/Sidebar";
 import CityRain from "./components/CityRain";
 
-const showcaseLightbox = {
-  title: "Estação de trabalho",
+
+
+export default function App() {
+  const { t, projects, art } = useLanguage();
+  const showcaseLightbox = {
+  title: t("Estação de trabalho"),
   items: [
     {
       src: art.room,
-      alt: "Quarto gamer em pixel art à noite, com janela e chuva, dois monitores, teclado, cadeira e iluminação azul e violeta.",
-      caption: "Estação de trabalho",
+      alt: t("Quarto gamer em pixel art à noite, com janela e chuva, dois monitores, teclado, cadeira e iluminação azul e violeta."),
+      caption: t("Estação de trabalho"),
       description:
-        "Ilustração em pixel art criada para a vitrine do portfólio.",
+        t("Ilustração em pixel art criada para a vitrine do portfólio."),
     },
   ],
 };
-
-export default function App() {
+  const featuredProject = projects.find((project) => project.featured);
   const projectFromUrl = () => {
-    const id = new URLSearchParams(window.location.search).get("projeto");
+    const requestedId = new URLSearchParams(window.location.search).get("projeto");
+    const id = requestedId === "gamerboxx" ? "myratedgames" : requestedId;
     return projects.some((project) => project.id === id) ? id : null;
   };
   const [activeProjectId, setActiveProjectId] = useState(projectFromUrl);
@@ -78,22 +82,20 @@ export default function App() {
         <span className="backdrop-grid" />
       </div>
 
-      <a className="skip-link" href="#projetos">
-        Pular para os projetos
-      </a>
+      <a className="skip-link" href="#projetos">{t("Pular para os projetos")}</a>
 
       <main className="profile-shell">
-        <ProfileHeader />
+        <ProfileHeader onOpenFeaturedProject={() => openProject(featuredProject.id)} />
         <MobileNav activeSection={activeSection} />
 
         <div className="profile-grid">
           <div className="primary">
+            <Projects onOpenProject={openProject} />
             <Showcase
               onExpandArt={() => setArtLightboxOpen(true)}
               motionsEnabled={motionsEnabled}
               onToggleMotion={toggleMotion}
             />
-            <Projects onOpenProject={openProject} />
             <About />
             <MobileTech />
             <Contact />

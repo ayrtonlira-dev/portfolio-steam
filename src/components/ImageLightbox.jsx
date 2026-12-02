@@ -1,3 +1,4 @@
+import { useLanguage } from "../LanguageContext";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDialog } from "../hooks/useDialog";
@@ -13,6 +14,7 @@ export default function ImageLightbox({
   title,
   onClose,
 }) {
+  const { t } = useLanguage();
   const [index, setIndex] = useState(initialIndex);
   const closeButtonRef = useRef(null);
   const currentItem = items[index];
@@ -76,9 +78,7 @@ export default function ImageLightbox({
             type="button"
             ref={closeButtonRef}
             onClick={closeDialog}
-          >
-            Fechar
-            <CloseIcon />
+          >{t("Fechar")}<CloseIcon />
           </button>
         </header>
 
@@ -88,7 +88,7 @@ export default function ImageLightbox({
               className="lightbox-arrow lightbox-arrow--prev"
               type="button"
               onClick={goToPrevious}
-              aria-label="Imagem anterior"
+              aria-label={t("Imagem anterior")}
             >
               <ChevronLeftIcon />
             </button>
@@ -114,7 +114,7 @@ export default function ImageLightbox({
               className="lightbox-arrow lightbox-arrow--next"
               type="button"
               onClick={goToNext}
-              aria-label="Próxima imagem"
+              aria-label={t("Próxima imagem")}
             >
               <ChevronRightIcon />
             </button>

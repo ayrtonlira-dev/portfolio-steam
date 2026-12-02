@@ -1,4 +1,4 @@
-import { profile } from "../content";
+import { useLanguage } from "../LanguageContext";
 import {
   DownloadIcon,
   GitHubIcon,
@@ -7,6 +7,7 @@ import {
 } from "./Icons";
 
 export default function Contact() {
+  const { t, profile } = useLanguage();
   return (
     <section
       className="contact-section"
@@ -14,8 +15,8 @@ export default function Contact() {
       aria-labelledby="contact-title"
     >
       <div className="contact-intro">
-        <span className="mono-label">Contato</span>
-        <h2 id="contact-title">Vamos conversar</h2>
+        <span className="mono-label">{t("Contato")}</span>
+        <h2 id="contact-title">{t("Vamos conversar")}</h2>
         <p>{profile.contactIntro}</p>
       </div>
 
@@ -23,7 +24,7 @@ export default function Contact() {
         <a href={`mailto:${profile.email}`}>
           <MailIcon />
           <span>
-            <small>E-mail</small>
+            <small>{t("E-mail")}</small>
             {profile.email}
           </span>
         </a>
@@ -44,9 +45,7 @@ export default function Contact() {
         <a href={profile.resume} download={profile.resumeFileName}>
           <DownloadIcon />
           <span>
-            <small>Currículo</small>
-            Baixar PDF
-          </span>
+            <small>{t("Currículo")}</small>{t("Baixar PDF")}</span>
         </a>
       </div>
     </section>

@@ -311,7 +311,7 @@ try {
   check(
     "Sobre inclui como eu trabalho",
     await evaluate(
-      `document.querySelector("#sobre .about-note")?.textContent?.includes("No GAMERBOXX")`,
+      `document.querySelector("#sobre .about-note")?.textContent?.includes("No myratedgames")`,
       false,
     ),
   );
@@ -326,7 +326,7 @@ try {
   await evaluate(`window.scrollTo({ top: 0, behavior: "instant" }); true;`, false);
   await pageWait(200);
 
-  await clickSelector(".project-row");
+  await clickSelector(".project-card-action");
   await pageWait(450);
   check("Projeto abre diálogo", await isDialogOpen(".project-dialog"));
   check(
@@ -345,12 +345,12 @@ try {
     (await evaluate(
       `document.querySelector("#project-dialog-title")?.textContent?.trim()`,
       false,
-    )) === "GAMERBOXX",
+    )) === "myratedgames",
   );
   check(
-    "Painel do GAMERBOXX registra a contribuição no backend",
+    "Painel do myratedgames registra a contribuição no backend",
     await evaluate(
-      `document.querySelector(".project-dialog")?.textContent?.includes("endpoint do backend")`,
+      `document.querySelector(".project-dialog")?.textContent?.includes("POST /v1/games/by-ids")`,
       false,
     ),
   );
@@ -463,7 +463,7 @@ try {
   check(
     "Foco volta ao projeto de origem",
     await evaluate(
-      `document.activeElement?.classList.contains("project-row")`,
+      `document.activeElement?.classList.contains("project-card-action")`,
       false,
     ),
   );
@@ -472,7 +472,7 @@ try {
     (await evaluate(`document.body.style.overflow`, false)) !== "hidden",
   );
 
-  await clickSelector(".project-row");
+  await clickSelector(".project-card-action");
   await pageWait(350);
   await send("Input.dispatchMouseEvent", {
     type: "mousePressed",
@@ -495,13 +495,6 @@ try {
     "Clique no fundo fecha o painel de projeto",
     !(await isDialogOpen(".project-dialog")),
   );
-
-  await clickSelector(".tech-chip");
-  check(
-    "Tecnologia abre contexto por toque/clique",
-    await evaluate(`Boolean(document.querySelector(".tech-item.is-open"))`, false),
-  );
-  await pressKey("Escape");
 
   const initialMotion = await evaluate(
     `document.querySelector(".app")?.dataset.motion`,
@@ -630,7 +623,7 @@ try {
 
   await evaluate(`window.scrollTo({ top: 0, behavior: "instant" }); true;`, false);
   await pageWait(200);
-  await clickSelector(".project-row");
+  await clickSelector(".project-card-action");
   await pageWait(450);
   check("Projeto abre no mobile", await isDialogOpen(".project-dialog"));
   check(

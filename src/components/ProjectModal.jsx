@@ -1,6 +1,6 @@
+import { useLanguage } from "../LanguageContext";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { profile } from "../content";
 import { useDialog } from "../hooks/useDialog";
 import {
   ArrowRightIcon,
@@ -30,6 +30,7 @@ export default function ProjectModal({
   onClose,
   onNextProject,
 }) {
+  const { t, profile } = useLanguage();
   const [imageIndex, setImageIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const closeButtonRef = useRef(null);
@@ -73,13 +74,10 @@ export default function ProjectModal({
   }, [project.id]);
 
   useEffect(() => {
-    // As capturas mudam juntas quando a pessoa troca de projeto. O pré-carregamento
-    // evita um clarão vazio na galeria em conexões mais lentas.
-    for (const image of project.images) {
-      const preload = new Image();
-      preload.src = image.src;
-    }
-  }, [project.images]);
+    if (!hasGalleryNavigation) return;
+    const preload = new Image();
+    preload.src = project.images[(safeImageIndex + 1) % imageCount].src;
+  }, [hasGalleryNavigation, project.images, safeImageIndex, imageCount]);
 
   const handleGalleryKeyDown = (event) => {
     if (!hasGalleryNavigation) return;
@@ -119,7 +117,7 @@ export default function ProjectModal({
             <span className="slash" aria-hidden="true">
               /
             </span>
-            <span className="dialog-context">Projetos</span>
+            <span className="dialog-context">{t("Projetos")}</span>
             <span className="slash" aria-hidden="true">
               /
             </span>
@@ -133,9 +131,9 @@ export default function ProjectModal({
               type="button"
               ref={closeButtonRef}
               onClick={closeDialog}
-              aria-label="Fechar detalhes do projeto"
+              aria-label={t("Fechar detalhes do projeto")}
             >
-              <span>Fechar</span>
+              <span>{t("Fechar")}</span>
               <kbd>Esc</kbd>
               <CloseIcon />
             </button>
@@ -145,13 +143,13 @@ export default function ProjectModal({
         <div className="dialog-grid" ref={dialogGridRef}>
           <section
             className="gallery"
-            aria-label={`Galeria de capturas de ${project.title}`}
+            aria-label={t("Galeria de capturas de {title}", { title: project.title })}
             onKeyDown={handleGalleryKeyDown}
           >
             <div className="gallery-head">
               <div className="gallery-label">
                 <GalleryIcon />
-                <span>Galeria</span>
+                <span>{t("Galeria")}</span>
               </div>
               <div className="gallery-position" aria-hidden="true">
                 <span>{String(safeImageIndex + 1).padStart(2, "0")}</span> /{" "}
@@ -174,7 +172,7 @@ export default function ProjectModal({
                   <button
                     className="gallery-arrow gallery-arrow--prev"
                     type="button"
-                    aria-label="Captura anterior"
+                    aria-label={t("Captura anterior")}
                     onClick={goToPreviousImage}
                   >
                     <ChevronLeftIcon />
@@ -182,7 +180,7 @@ export default function ProjectModal({
                   <button
                     className="gallery-arrow gallery-arrow--next"
                     type="button"
-                    aria-label="Próxima captura"
+                    aria-label={t("Próxima captura")}
                     onClick={goToNextImage}
                   >
                     <ChevronRightIcon />
@@ -193,7 +191,7 @@ export default function ProjectModal({
               <button
                 className="gallery-zoom"
                 type="button"
-                aria-label="Ampliar captura atual"
+                aria-label={t("Ampliar captura atual")}
                 onClick={() => setLightboxIndex(safeImageIndex)}
               >
                 <ExpandIcon />
@@ -206,27 +204,24 @@ export default function ProjectModal({
                 <span>{selectedImage.description}</span>
               </div>
               {hasGalleryNavigation ? (
-                <span className="keyboard-hint">
-                  Use ← → para navegar
-                </span>
+                <span className="keyboard-hint">{t("Use ← → para navegar")}</span>
               ) : null}
             </div>
             <p className="sr-only" aria-live="polite">
-              Captura {safeImageIndex + 1} de {imageCount}:{" "}
-              {selectedImage.caption}
+              {t("Captura {index} de {count}: {caption}", { index: safeImageIndex + 1, count: imageCount, caption: selectedImage.caption })}
             </p>
 
             <div
-              className="gallery-thumbs"
+              className={`gallery-thumbs${imageCount > 3 ? " gallery-thumbs--compact" : ""}`}
               role="group"
-              aria-label="Escolher captura"
+              aria-label={t("Escolher captura")}
             >
               {project.images.map((image, index) => (
                 <button
                   className={`gallery-thumb${index === safeImageIndex ? " is-active" : ""}`}
                   type="button"
                   key={image.src}
-                  aria-label={`Ver ${image.caption}`}
+                  aria-label={t("Ver {caption}", { caption: image.caption })}
                   aria-pressed={index === safeImageIndex}
                   onClick={() => setImageIndex(index)}
                 >
@@ -240,7 +235,7 @@ export default function ProjectModal({
           <article className="project-info">
             <div className="info-scroll" ref={infoScrollRef}>
               <div className="info-kicker">
-                <span>Projeto {project.number}</span>
+                <span>{t("Projeto")} {project.number}</span>
                 <span className="kicker-line" aria-hidden="true" />
                 <span>{project.category}</span>
                 <ProjectStatus
@@ -260,7 +255,24 @@ export default function ProjectModal({
               <p className="project-tagline">{project.tagline}</p>
               <p className="project-summary">{project.summary}</p>
 
-              <ul className="project-tech" aria-label="Tecnologias">
+              {hasLinks && (
+                <div className="project-site-links">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      className="project-site-link"
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
+                    >
+                      {link.label}
+                      <ExternalArrowIcon />
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <ul className="project-tech" aria-label={t("Tecnologias")}>
                 {project.technologies.map((technology) => (
                   <li key={technology}>{technology}</li>
                 ))}
@@ -284,6 +296,27 @@ export default function ProjectModal({
                 </ul>
               </section>
 
+              {project.caseStudy ? (
+                <section className="case-study" aria-labelledby="case-study-title">
+                  <span className="mono-label">{t("Estudo de caso")}</span>
+                  <h3 id="case-study-title">{project.caseStudy.title}</h3>
+                  <dl>
+                    <div>
+                      <dt>{t("O problema")}</dt>
+                      <dd>{project.caseStudy.problem}</dd>
+                    </div>
+                    <div>
+                      <dt>{t("Minha implementação")}</dt>
+                      <dd>{project.caseStudy.implementation}</dd>
+                    </div>
+                    <div>
+                      <dt>{t("O resultado")}</dt>
+                      <dd>{project.caseStudy.result}</dd>
+                    </div>
+                  </dl>
+                </section>
+              ) : null}
+
               <section
                 className="other-contribution"
                 aria-labelledby="other-contribution-title"
@@ -303,7 +336,7 @@ export default function ProjectModal({
                   className="implemented-block"
                   aria-labelledby="implemented-title"
                 >
-                  <h3 id="implemented-title">Interações implementadas</h3>
+                  <h3 id="implemented-title">{t("Interações implementadas")}</h3>
                   <ul>
                     {project.implemented.map((item) => (
                       <li key={item}>
@@ -318,39 +351,24 @@ export default function ProjectModal({
               <div className="info-divider" aria-hidden="true" />
 
               <div className="project-links">
-                {hasLinks
-                  ? project.links.map((link) => (
-                      <a
-                        key={link.href}
-                        className="project-site-link"
-                        href={link.href}
-                        target={link.external ? "_blank" : undefined}
-                        rel={link.external ? "noreferrer" : undefined}
-                      >
-                        {link.label}
-                        <ExternalArrowIcon />
-                      </a>
-                    ))
-                  : project.unavailableLink ? (
+                {!hasLinks && project.unavailableLink && (
                       <span className="unavailable-link">
                         <LockIcon />
                         {project.unavailableLink}
                       </span>
-                    ) : null}
+                )}
 
                 <a
                   className="project-contact-link"
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(project.contactSubject)}`}
-                >
-                  Conversar sobre o projeto
-                  <ExternalArrowIcon />
+                >{t("Conversar sobre o projeto")}<ExternalArrowIcon />
                 </a>
               </div>
             </div>
 
             <footer className="project-footer">
               <span className="footer-note">
-                A próxima entrada abre {nextProject.title}.
+                {t("A próxima entrada abre {title}.", { title: nextProject.title })}
               </span>
               <button
                 className="next-project"
@@ -358,7 +376,7 @@ export default function ProjectModal({
                 onClick={onNextProject}
               >
                 <span>
-                  <small>Próximo projeto</small>
+                  <small>{t("Próximo projeto")}</small>
                   {nextProject.title}
                 </span>
                 <ArrowRightIcon />

@@ -24,7 +24,7 @@ gigantes.
 ![Perfil desktop](./01-perfil-desktop.png)
 
 - Cabeçalho com foto quadrada, nome, localização, apresentação e o bloco
-  **Desenvolvedor em formação**.
+  **Desenvolvedor fullstack em formação**.
 - **Buscando estágio** substitui qualquer status on-line fictício.
 - Ações discretas: **Baixar currículo** e **Contato**.
 - **Vitrine** grande no centro, com a ilustração da estação de desenvolvimento.
@@ -66,10 +66,10 @@ fim da página, em 390 × 844 px.
 ![Projeto aberto](./03-projeto-aberto.png)
 
 O projeto abre como um painel sobre o perfil, com transição curta. O exemplo é o
-**GAMERBOXX**:
+**myratedgames**:
 
 - galeria com capturas reais, setas, miniaturas selecionáveis e botão de ampliar;
-- contexto do produto e status **Em desenvolvimento**;
+- contexto do produto e status **Em produção**;
 - **Minha atuação** separada da **Contribuição de outra pessoa**;
 - backend atribuído ao amigo engenheiro de software sênior;
 - nenhum link público inventado — a ausência de link é explícita;
@@ -122,7 +122,7 @@ inferior da barra lateral; o estado inicial respeita `prefers-reduced-motion`.
 ## 6. Conteúdo real e pendências
 
 Usei como base o perfil publicado em `ayrtonlira-dev.github.io/meu-perfil/` para
-foto, links e capturas reais do GAMERBOXX. Não transportei números, níveis ou
+foto, links e capturas reais do myratedgames. Não transportei números, níveis ou
 métricas da página antiga.
 
 **Pontos de conteúdo a confirmar:**
@@ -134,7 +134,7 @@ métricas da página antiga.
 4. **Currículo** — o botão aponta para o PDF que estava no perfil atual.
 5. **Links** — GitHub, LinkedIn e e-mail vieram do perfil atual. Confirme se
    continuam corretos.
-6. **GAMERBOXX** — interfaces, integração com a API e contribuição em um endpoint
+6. **myratedgames** — interfaces, integração com a API e contribuição em um endpoint
    do backend, com apoio do Codex. A estrutura principal do backend e a orientação
    técnica são do amigo engenheiro de software sênior.
 7. **Instituição** — UNINASSAU confirmada e incluída na formação.

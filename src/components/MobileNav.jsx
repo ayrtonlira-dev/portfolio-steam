@@ -1,8 +1,9 @@
-import { navigationItems } from "../navigation";
+import { useLanguage } from "../LanguageContext";
 
 export default function MobileNav({ activeSection }) {
+  const { t, navigationItems } = useLanguage();
   return (
-    <nav className="mobile-nav mobile-only" aria-label="Seções do perfil">
+    <nav className="mobile-nav mobile-only" aria-label={t("Seções do perfil")}>
       {navigationItems.map((item) => (
         <a
           key={item.id}

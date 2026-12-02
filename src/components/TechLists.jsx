@@ -1,5 +1,5 @@
+import { useLanguage } from "../LanguageContext";
 import { useEffect, useState } from "react";
-import { technologies } from "../content";
 import { TechGlyph } from "./Icons";
 
 function techTypeIcon(icon) {
@@ -18,6 +18,7 @@ function TechIcon({ tech }) {
 }
 
 export function DesktopTechList() {
+  const { technologies } = useLanguage();
   const [openTechId, setOpenTechId] = useState(null);
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export function DesktopTechList() {
 }
 
 export function MobileTechList() {
+  const { technologies } = useLanguage();
   return (
     <ul className="mobile-tech-list">
       {technologies.map((tech) => (

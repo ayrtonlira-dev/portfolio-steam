@@ -417,6 +417,26 @@ dialog {
   background: #13232b;
 }
 
+.gallery-thumbs--compact {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gallery-thumbs--compact .gallery-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.gallery-thumbs--compact .gallery-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 /* --------------------------------------------------------------------------
    Project information
    -------------------------------------------------------------------------- */
@@ -571,6 +591,47 @@ dialog {
   background: #5d7a84;
 }
 
+.case-study {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #34535a;
+  background: linear-gradient(135deg, rgba(67, 125, 127, 0.15), rgba(14, 22, 31, 0.6));
+}
+
+.case-study h3 {
+  margin-top: 7px;
+  color: #edf5f8;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.case-study dl {
+  display: grid;
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.case-study dl > div {
+  padding-top: 12px;
+  border-top: 1px solid rgba(132, 177, 187, 0.19);
+}
+
+.case-study dt {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.case-study dd {
+  margin: 5px 0 0;
+  color: #c4d2db;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
 .other-contribution {
   margin-top: 16px;
   padding: 12px;
@@ -632,6 +693,20 @@ dialog {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.project-site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.project-site-links .project-site-link {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #345f62;
+  background: #142a32;
 }
 
 .project-site-link,
@@ -1133,6 +1208,10 @@ dialog {
 
   .gallery-thumb span {
     display: none;
+  }
+
+  .gallery-thumbs--compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .gallery-arrow {

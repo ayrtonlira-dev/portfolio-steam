@@ -16,18 +16,20 @@ Também queria que quem chegasse procurando um desenvolvedor encontrasse o essen
 
 - **Projetos com contexto:** capturas, estágio de desenvolvimento e divisão de responsabilidades.
 - **Galerias navegáveis:** imagens ampliáveis e navegação por teclado.
-- **Links para cada projeto:** a seleção fica na URL, como `?projeto=gamerboxx`, e acompanha o histórico do navegador.
+- **Links para cada projeto:** a seleção fica na URL, como `?projeto=myratedgames`, e acompanha o histórico do navegador.
 - **Uma cidade com chuva pixelada:** gotas desenhadas em canvas nas laterais do perfil, com tamanhos e velocidades diferentes.
 - **Controle de movimento:** preferência salva no navegador. A chuva externa respeita movimento reduzido e pausa quando a aba fica oculta.
 - **Layout responsivo:** a organização se adapta ao celular, com navegação textual e acesso direto ao currículo e contato.
 
 ## Os projetos
 
-### GAMERBOXX
+### myratedgames
 
 Um produto desenvolvido em colaboração, voltado a registrar, avaliar e organizar jogos.
 
-Atuo nas interfaces em React e na integração com os endpoints existentes. O projeto conta com a colaboração de um engenheiro de software sênior, responsável pelo backend e pela orientação técnica. Ainda não está em produção.
+Atuo nas interfaces em React e na integração com a API. Implementei o endpoint que carrega os jogos das listas por IDs. O projeto conta com a colaboração de um engenheiro de software sênior, principal responsável pelo backend e pela orientação técnica.
+
+[Visitar o myratedgames](https://myratedgames.com.br/)
 
 ### Studio Car Recife
 
@@ -50,6 +52,10 @@ Usei IA durante a exploração de alternativas, implementação e revisão. Minh
 A aplicação usa **React, JavaScript, Vite e CSS**. A chuva externa é renderizada com **Canvas 2D**, sem atualizar o estado do React a cada quadro. Os textos e dados ficam versionados no próprio projeto; este portfólio não precisa de backend ou banco de dados para funcionar.
 
 ## Rodando localmente
+
+O seletor **PT / EN** no cabeçalho alterna entre português e inglês. A escolha fica salva no navegador e também na URL: `?lang=pt` ou `?lang=en`. Para compartilhar um projeto em inglês, por exemplo, use `?lang=en&projeto=myratedgames`.
+
+Os dois idiomas usam os mesmos componentes e imagens. Os textos originais ficam em `src/content.js`, as traduções em `src/en.json` e a seleção de idioma em `src/LanguageContext.jsx`. As capturas dos projetos e o PDF do currículo mantêm seu idioma original; os links do currículo em inglês indicam que o documento está em português.
 
 Com Node.js e npm instalados:
 

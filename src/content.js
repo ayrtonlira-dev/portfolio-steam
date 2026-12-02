@@ -3,22 +3,30 @@ import resumePdf from "./assets/curriculo-ayrton-lira.pdf?url";
 import cityArt from "./assets/images/art/city-dusk.png";
 import roomArt from "./assets/images/art/room-night.png";
 
-import gamerboxxCatalogo from "./assets/images/projects/gamerboxx/catalogo.webp";
-import gamerboxxCatalogoThumb from "./assets/images/projects/gamerboxx/catalogo-thumb.webp";
-import gamerboxxDetalhes from "./assets/images/projects/gamerboxx/detalhes.webp";
-import gamerboxxDetalhesThumb from "./assets/images/projects/gamerboxx/detalhes-thumb.webp";
-import gamerboxxListas from "./assets/images/projects/gamerboxx/listas.webp";
-import gamerboxxListasThumb from "./assets/images/projects/gamerboxx/listas-thumb.webp";
+import inicio from "./assets/images/projects/myratedgames/inicio.jpg";
+import inicioThumb from "./assets/images/projects/myratedgames/inicio-thumb.jpg";
+import detalhes from "./assets/images/projects/myratedgames/detalhes.jpg";
+import detalhesThumb from "./assets/images/projects/myratedgames/detalhes-thumb.jpg";
+import listas from "./assets/images/projects/myratedgames/listas.jpg";
+import listasThumb from "./assets/images/projects/myratedgames/listas-thumb.jpg";
+import ordem from "./assets/images/projects/myratedgames/ordem.jpg";
+import ordemThumb from "./assets/images/projects/myratedgames/ordem-thumb.jpg";
+import avaliacoes from "./assets/images/projects/myratedgames/avaliacoes.jpg";
+import avaliacoesThumb from "./assets/images/projects/myratedgames/avaliacoes-thumb.jpg";
+import perfil from "./assets/images/projects/myratedgames/perfil.jpg";
+import perfilThumb from "./assets/images/projects/myratedgames/perfil-thumb.jpg";
+import comunidade from "./assets/images/projects/myratedgames/comunidade.jpg";
+import comunidadeThumb from "./assets/images/projects/myratedgames/comunidade-thumb.jpg";
 
 import studioCarInicio from "./assets/images/projects/studiocar/inicio.webp";
 import studioCarInicioThumb from "./assets/images/projects/studiocar/inicio-thumb.webp";
 import studioCarServicos from "./assets/images/projects/studiocar/servicos.webp";
 import studioCarServicosThumb from "./assets/images/projects/studiocar/servicos-thumb.webp";
 
-import portfolioDesktop from "./assets/images/projects/portfolio/desktop.webp";
-import portfolioDesktopThumb from "./assets/images/projects/portfolio/desktop-thumb.webp";
-import portfolioMobile from "./assets/images/projects/portfolio/mobile.webp";
-import portfolioProjectDialog from "./assets/images/projects/portfolio/projeto-aberto.webp";
+import portfolioDesktop from "./assets/images/projects/portfolio/desktop.jpg";
+import portfolioDesktopThumb from "./assets/images/projects/portfolio/desktop-thumb.jpg";
+import portfolioMobile from "./assets/images/projects/portfolio/mobile.jpg";
+import portfolioProjectDialog from "./assets/images/projects/portfolio/projeto-aberto.jpg";
 
 export const profile = {
   name: "Ayrton Lira",
@@ -27,9 +35,9 @@ export const profile = {
   education: "Análise e Desenvolvimento de Sistemas",
   educationInstitution: "UNINASSAU",
   educationStatus: "em andamento",
-  role: "Desenvolvedor em formação",
+  role: "Desenvolvedor fullstack em formação",
   focus: "React · JavaScript · Integração de APIs",
-  bio: "Desenvolvo interfaces em React e integro APIs em projetos colaborativos.",
+  bio: "No myratedgames, construo interfaces em React e integro a API. Também conduzi a entrega do site do Studio Car Recife.",
   availability: "Buscando estágio",
   availabilityText:
     "Busco meu primeiro estágio em desenvolvimento, com interesse em evoluir para fullstack.",
@@ -40,7 +48,7 @@ export const profile = {
   locationNote:
     "Recife, Brasil. Buscando meu primeiro estágio em desenvolvimento fullstack.",
   workingStyle:
-    "No GAMERBOXX, atuo no front-end e na integração com APIs, em um projeto desenvolvido em colaboração. O outro desenvolvedor é responsável pelo backend e oferece orientação técnica. Nosso objetivo é transformar o projeto em um produto.\n\nNo Studio Car Recife, identifiquei a necessidade, defini o conteúdo com o cliente e conduzi a entrega do site, incluindo domínio, Cloudflare e publicação.",
+    "No myratedgames, atuo nas interfaces e na integração com a API. Também implementei um endpoint para buscar jogos por IDs. Meu amigo, engenheiro de software sênior, é o principal responsável pelo backend e me orienta no projeto.\n\nNo Studio Car Recife, identifiquei a necessidade, defini o conteúdo com o cliente e conduzi a entrega do site, incluindo domínio, Cloudflare e publicação.",
   contactIntro:
     "Busco meu primeiro estágio em desenvolvimento fullstack. Se quiser trocar ideia ou falar de uma vaga, me chama.",
   photo,
@@ -62,17 +70,17 @@ export const technologies = [
     id: "react",
     name: "React",
     icon: "react",
-    context: "GAMERBOXX e este portfólio.",
-    shortContext: "GAMERBOXX + portfólio",
-    projects: ["gamerboxx", "portfolio"],
+    context: "myratedgames e este portfólio.",
+    shortContext: "myratedgames + portfólio",
+    projects: ["myratedgames", "portfolio"],
   },
   {
     id: "javascript",
     name: "JavaScript",
     icon: "javascript",
-    context: "APIs no GAMERBOXX e interações aqui.",
+    context: "APIs no myratedgames e interações aqui.",
     shortContext: "Integração de APIs",
-    projects: ["gamerboxx", "portfolio"],
+    projects: ["myratedgames", "portfolio"],
   },
   {
     id: "vite",
@@ -94,9 +102,9 @@ export const technologies = [
     id: "apis",
     name: "APIs REST",
     icon: "api",
-    context: "Endpoints integrados no GAMERBOXX.",
-    shortContext: "GAMERBOXX",
-    projects: ["gamerboxx"],
+    context: "Endpoints integrados no myratedgames.",
+    shortContext: "myratedgames",
+    projects: ["myratedgames"],
   },
   {
     id: "git",
@@ -110,68 +118,63 @@ export const technologies = [
 
 export const projects = [
   {
-    id: "gamerboxx",
+    id: "myratedgames",
+    featured: true,
+    cardAction: "Explorar o case",
+    cardTechnologies: ["React", "JavaScript", "APIs REST"],
     number: "01",
-    title: "GAMERBOXX",
+    title: "myratedgames",
     category: "Desenvolvimento web",
-    status: { label: "Em desenvolvimento", tone: "progress" },
-    tagline: "Construindo um produto para quem joga.",
+    status: { label: "Em produção", tone: "live" },
+    tagline: "Registre, avalie e organize seus jogos.",
     cardDescription:
-      "Minha atuação: interfaces em React e integração com endpoints existentes.",
+      "Criei interfaces em React e reduzi as requisições ao carregar as listas de jogos.",
     cardTech: "React · APIs",
     summary:
-      "Plataforma para registrar, avaliar e organizar jogos, criada em colaboração. Segue em desenvolvimento, ainda sem publicação em produção, com o objetivo de virar um produto.",
+      "Plataforma colaborativa para registrar e avaliar jogos, criar listas e acompanhar a comunidade. Disponível em produção.",
     technologies: ["React", "JavaScript", "CSS", "APIs REST"],
-    thumbnail: gamerboxxCatalogoThumb,
+    thumbnail: inicioThumb,
     images: [
-      {
-        src: gamerboxxCatalogo,
-        thumb: gamerboxxCatalogoThumb,
-        alt: "Catálogo de jogos do GAMERBOXX com capas e informações de cada jogo.",
-        caption: "Catálogo de jogos",
-        description: "Exploração do catálogo conectado ao backend.",
-      },
-      {
-        src: gamerboxxDetalhes,
-        thumb: gamerboxxDetalhesThumb,
-        alt: "Tela de detalhes de um jogo no GAMERBOXX, com nota, status e ações de avaliação.",
-        caption: "Detalhes e avaliação",
-        description: "Ficha do jogo com status, nota e listas.",
-      },
-      {
-        src: gamerboxxListas,
-        thumb: gamerboxxListasThumb,
-        alt: "Tela de listas do GAMERBOXX mostrando uma lista de jogos Souls-like.",
-        caption: "Listas",
-        description: "Organização de jogos em uma lista pública.",
-      },
+      { src: inicio, thumb: inicioThumb, alt: "Página inicial do myratedgames com jogos em destaque.", caption: "Página inicial", description: "Destaques e acesso ao catálogo." },
+      { src: detalhes, thumb: detalhesThumb, alt: "Página de Elden Ring com informações do jogo, status e avaliação.", caption: "Detalhes do jogo", description: "Ficha de Elden Ring com status, nota e ações de avaliação." },
+      { src: listas, thumb: listasThumb, alt: "Visão geral das listas Must play, Souls-like e FPS Games.", caption: "Minhas listas", description: "Visão geral das listas criadas pelo usuário." },
+      { src: ordem, thumb: ordemThumb, alt: "Lista ranqueada com Lies of P, Elden Ring e Sekiro nas primeiras posições.", caption: "Ordem dos jogos", description: "Seleção e reordenação dos jogos de uma lista." },
+      { src: avaliacoes, thumb: avaliacoesThumb, alt: "Avaliações da comunidade com controles para revelar ou ocultar spoilers.", caption: "Avaliações", description: "Avaliações da comunidade e controle de spoilers." },
+      { src: perfil, thumb: perfilThumb, alt: "Formulário de edição de nome, bio e foto do perfil.", caption: "Editar perfil", description: "Edição das informações exibidas no perfil público." },
+      { src: comunidade, thumb: comunidadeThumb, alt: "Feed da comunidade com atividades de perfis seguidos.", caption: "Comunidade", description: "Atividades das pessoas que o usuário segue." },
     ],
     contribution: {
       title: "Minha atuação",
       items: [
         "Interfaces em React para catálogo, perfil, listas e estados da conta.",
-        "Integração da interface com a API.",
-        "Adaptação das interfaces aos contratos dos endpoints existentes do backend.",
-        "Uso IA para explorar soluções, implementar e revisar partes do front-end. Avalio as alterações em relação aos contratos da API e valido os fluxos da aplicação com o backend local.",
+        "Integração da interface com a API e adaptação aos contratos dos endpoints.",
+        "Implementação do endpoint de consulta de jogos por IDs para as listas.",
       ],
+    },
+    caseStudy: {
+      title: "Carregar os jogos de uma lista sem percorrer o catálogo",
+      problem: "As listas guardavam os IDs dos jogos. Para mostrar seus nomes e imagens, a interface percorria páginas do catálogo e fazia muitas requisições.",
+      implementation: "Implementei o endpoint POST /v1/games/by-ids e adaptei o frontend para consultar apenas os IDs da lista, em lotes de até 10.",
+      result: "A lista passou a carregar os jogos de que precisa, preservando sua ordem. Isso reduziu as requisições e deixou o carregamento mais rápido.",
     },
     otherContribution: {
       title: "Colaboração",
       text: "Projeto desenvolvido em colaboração com um engenheiro de software sênior, responsável pelo backend e pela orientação técnica.",
     },
     implemented: [],
-    links: [],
-    unavailableLink: "Sem link público nesta fase.",
-    contactSubject: "GAMERBOXX",
+    links: [{ label: "Visitar o site", href: "https://myratedgames.com.br/", external: true }],
+    contactSubject: "myratedgames",
   },
   {
     id: "studiocar",
+    cardAction: "Conhecer a entrega",
+    cardTechnologies: ["HTML / CSS", "Cloudflare"],
     number: "02",
     title: "Studio Car Recife",
     category: "Web",
     status: { label: "Publicado", tone: "live" },
     tagline: "Da oportunidade identificada ao site publicado.",
-    cardDescription: "Do contato com o cliente à definição do conteúdo, domínio e publicação.",
+    cardDescription: "Do contato com o cliente ao site publicado.",
     cardTech: "HTML · Cloudflare",
     summary:
       "A oficina não tinha site institucional. Identifiquei a oportunidade, conversei com o cliente sobre o conteúdo e conduzi a publicação em domínio próprio. O site reúne serviços, avaliações do Google, mapa e contato.",
@@ -217,12 +220,14 @@ export const projects = [
   },
   {
     id: "portfolio",
+    cardAction: "Sobre este projeto",
+    cardTechnologies: ["React", "Vite"],
     number: "03",
     title: "Este portfólio",
     category: "Projeto pessoal",
     status: { label: "Implementado", tone: "built" },
     tagline: "Uma proposta visual transformada em experiência navegável.",
-    cardDescription: "Direção visual, decisões de interação e validação da implementação com IA.",
+    cardDescription: "Direção visual e experiência, com apoio de IA.",
     cardTech: "React · Vite",
     summary:
       "Meu portfólio pessoal: a direção visual aprovada virou uma aplicação em React e Vite com painéis de projeto, galeria ampliável e controle de movimento.",
@@ -244,7 +249,7 @@ export const projects = [
       },
       {
         src: portfolioProjectDialog,
-        alt: "Painel de projeto aberto sobre o portfólio, com galeria de capturas e a ficha do GAMERBOXX.",
+        alt: "Painel de projeto aberto sobre o portfólio, com galeria de capturas e a ficha do myratedgames.",
         caption: "Projeto aberto",
         description: "Painel acessível com galeria, contexto e ampliação.",
       },

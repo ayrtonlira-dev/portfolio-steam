@@ -1,12 +1,13 @@
-import { profile, recentActivity } from "../content";
+import { useLanguage } from "../LanguageContext";
 
 export default function About() {
+  const { t, profile, recentActivity } = useLanguage();
   return (
     <section className="about-section" id="sobre" aria-labelledby="about-title">
       <div className="section-heading">
         <div>
-          <span className="mono-label">Informações</span>
-          <h2 id="about-title">Sobre</h2>
+          <span className="mono-label">{t("Informações")}</span>
+          <h2 id="about-title">{t("Sobre")}</h2>
         </div>
       </div>
 
@@ -15,7 +16,7 @@ export default function About() {
 
         <dl className="about-facts">
           <div>
-            <dt>Formação</dt>
+            <dt>{t("Formação")}</dt>
             <dd>
               {profile.education}
               {profile.educationInstitution
@@ -25,18 +26,18 @@ export default function About() {
             </dd>
           </div>
           <div>
-            <dt>Interesse profissional</dt>
+            <dt>{t("Interesse profissional")}</dt>
             <dd>{profile.interests}</dd>
           </div>
           <div>
-            <dt>Onde estou</dt>
+            <dt>{t("Onde estou")}</dt>
             <dd>{profile.locationNote}</dd>
           </div>
         </dl>
 
         {profile.workingStyle ? (
           <div className="about-note">
-            <span className="mono-label">Como eu trabalho</span>
+            <span className="mono-label">{t("Como eu trabalho")}</span>
             {profile.workingStyle.split("\n\n").map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -45,7 +46,7 @@ export default function About() {
 
         {recentActivity.length > 0 ? (
           <div className="recent-activity">
-            <h3>Atividade recente</h3>
+            <h3>{t("Atividade recente")}</h3>
             <ul>
               {recentActivity.map((activity, index) => (
                 <li key={`${activity.date}-${index}`}>
